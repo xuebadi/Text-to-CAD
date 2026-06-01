@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a90d9"/>
+      <stop offset="100%" style="stop-color:#357abd"/>
+    </linearGradient>
+  </defs>
+  <!-- 背景 -->
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <!-- CAD 模型 - 立方体线框 -->
+  <g transform="translate(256,240)">
+    <!-- 正面 -->
+    <polygon points="-80,40 80,40 80,-40 -80,-40" fill="none" stroke="#4a90d9" stroke-width="6"/>
+    <!-- 顶面 -->
+    <polygon points="-80,-40 80,-40 120,-80 -40,-80" fill="rgba(74,144,217,0.1)" stroke="#4a90d9" stroke-width="6"/>
+    <!-- 右面 -->
+    <polygon points="80,-40 120,-80 120,0 80,40" fill="rgba(74,144,217,0.05)" stroke="#4a90d9" stroke-width="6"/>
+    <!-- 通孔 -->
+    <ellipse cx="-40" cy="0" rx="12" ry="12" fill="none" stroke="#5aa0e9" stroke-width="4"/>
+    <ellipse cx="40" cy="0" rx="12" ry="12" fill="none" stroke="#5aa0e9" stroke-width="4"/>
+    <ellipse cx="-40" cy="-60" rx="8" ry="8" fill="none" stroke="#5aa0e9" stroke-width="3"/>
+    <ellipse cx="40" cy="-60" rx="8" ry="8" fill="none" stroke="#5aa0e9" stroke-width="3"/>
+  </g>
+  <!-- 文字 -->
+  <text x="256" y="400" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="56" font-weight="700" fill="#e0e0e8">学霸帝</text>
+  <text x="256" y="450" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="28" font-weight="500" fill="#4a90d9">Text-to-CAD</text>
+</svg>

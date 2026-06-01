@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学霸帝 Text-to-CAD</title>
+  <style>
+    html, body { background: #0f0f1a; margin: 0; }
+    #loading {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: #0f0f1a; color: #a0a0b0;
+      font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      z-index: 9999; transition: opacity 0.5s;
+    }
+    #loading.hide { opacity: 0; pointer-events: none; }
+    #loading .logo { font-size: 48px; margin-bottom: 16px; }
+    #loading h2 { font-size: 18px; color: #e0e0e8; margin-bottom: 8px; }
+    #loading p { font-size: 13px; }
+    .loading-bar {
+      width: 200px; height: 3px; margin-top: 20px;
+      background: #252540; border-radius: 2px; overflow: hidden;
+    }
+    .loading-bar-inner {
+      width: 40%; height: 100%; background: #4a90d9;
+      border-radius: 2px; animation: loadSlide 1.2s ease infinite;
+    }
+    @keyframes loadSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+    #loading-status { font-size: 12px; margin-top: 8px; color: #666; }
+  </style>
+  <!-- OpenCascade.js WASM 由 engine.js 通过 ESM import 统一管理 -->
+</head>
+<body>
+  <div id="loading">
+    <div class="logo">📐</div>
+    <h2>学霸帝 Text-to-CAD</h2>
+    <p>正在加载 OpenCascade WASM 引擎...</p>
+    <div class="loading-bar"><div class="loading-bar-inner"></div></div>
+    <div id="loading-status">下载 CAD 内核 (约 63MB)...</div>
+  </div>
+  <div id="root"></div>
+  <script>
+    // React 挂载后隐藏 loading
+    var observer = new MutationObserver(function() {
+      var root = document.getElementById('root');
+      if (root && root.children.length > 0) {
+        var loading = document.getElementById('loading');
+        if (loading) {
+          loading.classList.add('hide');
+          setTimeout(function() { loading.remove(); }, 600);
+        }
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.getElementById('root'), { childList: true });
+  </script>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

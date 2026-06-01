@@ -1,0 +1,88 @@
+{
+  "name": "xuebadi-text-to-cad",
+  "version": "1.0.0",
+  "description": "学霸帝 Text-to-CAD - 中文版 AI 驱动 CAD 生成工具",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "build": "vite build && electron-builder",
+    "build:mac": "vite build && electron-builder --mac",
+    "build:dir": "vite build && electron-builder --dir",
+    "preview": "vite preview",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "CAD",
+    "Text-to-CAD",
+    "build123d",
+    "OpenCascade",
+    "WASM",
+    "Electron"
+  ],
+  "author": "学霸帝",
+  "license": "MIT",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.0",
+    "concurrently": "^8.2.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.0",
+    "vite": "^6.0.0",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0",
+    "lucide-react": "^0.460.0",
+    "opencascade.js": "^1.1.4",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "three": "^0.170.0",
+    "uuid": "^10.0.0"
+  },
+  "build": {
+    "appId": "com.xuebadi.text-to-cad",
+    "productName": "学霸帝Text-to-CAD",
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.graphics-design",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "minimumSystemVersion": "12.0.0"
+    },
+    "dmg": {
+      "title": "学霸帝Text-to-CAD ${version}",
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "node_modules/**/*"
+    ],
+    "asarUnpack": [
+      "dist/assets/*.wasm",
+      "node_modules/opencascade.js/dist/*.wasm"
+    ]
+  }
+}

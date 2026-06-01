@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+.env
+public/ocjs/opencascade.wasm
